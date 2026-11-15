@@ -9,6 +9,7 @@ from app.api.routes.building import router as building_router
 from app.api.routes.event import router as event_router
 from app.api.routes.dashboard import router as dashboard_router
 from app.api.routes.greenhouse import router as greenhouse_router
+import os
 
 
 @asynccontextmanager
@@ -25,13 +26,22 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# CORS Confiuration
+
 # CORS Configuration
+frontend_url = os.getenv("FRONTEND_URL", "")
+
+allowed_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+if frontend_url:
+    allowed_origins.append(frontend_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

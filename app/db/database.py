@@ -1,13 +1,22 @@
+import os
 from typing import Generator
 
 from sqlmodel import SQLModel, create_engine, Session
 
-DATABASE_URL = "sqlite:///./orbitique.db"
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///./orbitique.db"
+)
+
+connect_args = {}
+
+if DATABASE_URL.startswith("sqlite"):
+    connect_args = {"check_same_thread": False}
 
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False},
-    echo=True
+    connect_args=connect_args,
+    echo=False
 )
 
 
